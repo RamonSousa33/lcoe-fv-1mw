@@ -1,0 +1,30 @@
+﻿parametro,valor,situacao,fonte,data
+macro.ke_premio,0.03,Premissa do grupo (declarar no artigo),"Enunciado, premissa didatica K_e = Selic + 3 p.p.",2026-11-12
+economia.vida_util,25.0,Premissa do grupo (declarar no artigo),Premissa do grupo: ponto medio da faixa de 20 a 30 anos do enunciado (Secao 2.4),2026-12-01
+economia.arrendamento,4000.0,Premissa do grupo (declarar no artigo),"Agrolink: arrendamento para usina solar ~R$ 2 mil/ha/ano; x 2 ha (area de modulos do PVsyst do grupo / GCR 0,5 + 30% de folga) - PREMISSA de area",2026-12-01
+economia.fator_custo_reposicao,1.0,Premissa do grupo (declarar no artigo),PREMISSA conservadora do grupo: reposicao ao mesmo custo real (sem queda de preco),2026-12-01
+financiamento.F2.dv,0.55,Premissa do grupo (declarar no artigo),PREMISSA do grupo: Finame financia ate 90% do bem (enunciado); bens = 55% do CAPEX no rateio adotado,2026-12-01
+financiamento.F2.spread,0.0345,Premissa do grupo (declarar no artigo),"Canal Solar, 'Finame: o que e e como financiar equipamentos fotovoltaicos' (Taxa BNDES 0,95% + agente ate 3,5%); agente 2,5% = PREMISSA dentro da faixa publicada",2026-12-01
+financiamento.F3.dv,0.8,Premissa do grupo (declarar no artigo),PREMISSA do grupo: participacao de 80% (limite exato da linha nao localizado),2026-12-01
+financiamento.F3.taxa_fundo.FNE,0.1276,Premissa do grupo (declarar no artigo),"PREMISSA (proxy): mesma TFC do FNO infra (7,39% + IPCA, Basa fev/2026); taxa FNE empresarial nao localizada",2026-12-01
+financiamento.F3.taxa_fundo.FCO,0.1276,Premissa do grupo (declarar no artigo),"PREMISSA (proxy): mesma TFC do FNO infra (7,39% + IPCA, Basa fev/2026); taxa FCO empresarial nao localizada",2026-12-01
+financiamento.F4.spread,0.04,Premissa do grupo (declarar no artigo),"PREMISSA do grupo (sem simulacao bancaria): CDI + 4 p.p.; referencia superior: capital de giro PJ ~ Selic + 10,5 p.p. (ANEFAC, dez/2025)",2026-12-01
+arranjos.T1.capex.inversores,0.25,Premissa do grupo (declarar no artigo),"PREMISSA do grupo: rateio (sem cotacao EPC discriminada); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.bos_cc,0.13,Premissa do grupo (declarar no artigo),"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.bos_ca,0.1,Premissa do grupo (declarar no artigo),"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.cabine_mt_trafo,0.28,Premissa do grupo (declarar no artigo),"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.obra_civil,0.21,Premissa do grupo (declarar no artigo),"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.engenharia_art,0.1,Premissa do grupo (declarar no artigo),"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.conexao,0.28,Premissa do grupo (declarar no artigo),"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.desenvolvimento,0.16,Premissa do grupo (declarar no artigo),"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T2.altura,1.0,Premissa do grupo (declarar no artigo),"Relatorio PVsyst do grupo (var. VC8 bifacial) - altura 1,00 m; PREMISSA: mesma altura para o seguidor",2026-10-01
+arranjos.T2.capex.modulos,0.98,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.inversores,0.24,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.estruturas,0.55,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.bos_cc,0.15,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.bos_ca,0.12,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.cabine_mt_trafo,0.32,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.obra_civil,0.26,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.engenharia_art,0.12,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.conexao,0.32,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.desenvolvimento,0.2,Premissa do grupo (declarar no artigo),PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01

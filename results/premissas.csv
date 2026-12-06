@@ -1,0 +1,71 @@
+﻿parametro,valor,unidade,fonte,data
+macro.selic,0.1375,a.a.,"Banco Central, comunicado da 282a reuniao do Copom (04/11/2026): Selic mantida em 13,75% a.a.",2026-12-01
+macro.ipca,0.05,a.a.,"Boletim Focus de 16/11/2026: mediana do IPCA 2027 = 5,00% (usada como inflacao de longo prazo)",2026-12-01
+macro.tlp_real,0.0821,a.a.,"BNDES, parcela fixa real da TLP de ago/2026 = 8,21% (noticiado em 06/08/2026); ultimo valor localizado",2026-12-01
+macro.ptax,5.5146,BRL/USD,"Banco Central, PTAX de 09/11/2026 (valor do enunciado)",2026-12-01
+macro.ke_premio,0.03,p.p. sobre a Selic,"Enunciado, premissa didatica K_e = Selic + 3 p.p.",2026-11-12
+macro.cdi_menos_selic,-0.001,p.p.,"BCB/SGS: CDI em 13,65% a.a. com Selic meta 13,75% (nov/2026)",2026-12-01
+economia.vida_util,25.0,anos,Premissa do grupo: ponto medio da faixa de 20 a 30 anos do enunciado (Secao 2.4),2026-12-01
+economia.degradacao,0.004,1/ano,"JinkoSolar, Tiger Neo N-type TOPCon whitepaper: degradacao linear 0,4%/ano",2026-12-01
+economia.valor_residual,0.0,BRL,Enunciado (valor residual zero),2026-11-12
+economia.om,60.0,BRL/kWac/ano,"EPE/MME, Caderno de Parametros de Custos PDE 2035 (valor citado no enunciado); base kWac adotada",2026-12-01
+economia.encargos,135.0,BRL/kWac/ano,"EPE/MME, Caderno de Parametros de Custos PDE 2035: faixa 130-140 (enunciado); ponto medio; base kWac adotada",2026-12-01
+economia.seguro,0.01,fracao do CAPEX/ano,HDI Seguros via InfoMoney e Canal Solar (jul/2026): seguro de equipamentos FV ~1% do investimento ao ano,2026-12-01
+economia.arrendamento,4000.0,BRL/ano,"Agrolink: arrendamento para usina solar ~R$ 2 mil/ha/ano; x 2 ha (area de modulos do PVsyst do grupo / GCR 0,5 + 30% de folga) - PREMISSA de area",2026-12-01
+economia.ano_reposicao_inversor,13.0,ano,Enunciado (12o ao 15o ano),2026-11-12
+economia.fator_custo_reposicao,1.0,x custo inicial do inversor,PREMISSA conservadora do grupo: reposicao ao mesmo custo real (sem queda de preco),2026-12-01
+financiamento.F1.dv,0.0,-,Enunciado,2026-11-12
+financiamento.F2.dv,0.55,-,PREMISSA do grupo: Finame financia ate 90% do bem (enunciado); bens = 55% do CAPEX no rateio adotado,2026-12-01
+financiamento.F2.spread,0.0345,a.a.,"Canal Solar, 'Finame: o que e e como financiar equipamentos fotovoltaicos' (Taxa BNDES 0,95% + agente ate 3,5%); agente 2,5% = PREMISSA dentro da faixa publicada",2026-12-01
+financiamento.F3.dv,0.8,-,PREMISSA do grupo: participacao de 80% (limite exato da linha nao localizado),2026-12-01
+financiamento.F3.taxa_fundo.FNE,0.1276,a.a. nominal,"PREMISSA (proxy): mesma TFC do FNO infra (7,39% + IPCA, Basa fev/2026); taxa FNE empresarial nao localizada",2026-12-01
+financiamento.F3.taxa_fundo.FCO,0.1276,a.a. nominal,"PREMISSA (proxy): mesma TFC do FNO infra (7,39% + IPCA, Basa fev/2026); taxa FCO empresarial nao localizada",2026-12-01
+financiamento.F3.taxa_fundo.FNO,0.1276,a.a. nominal,"Basa, apresentacao no workshop Energias da Amazonia (MME, fev/2026): TFC FNO infra maxima 7,39% + IPCA; nominal = 1,0739 x 1,050 - 1",2026-12-01
+financiamento.F4.dv,0.7,-,Enunciado (70% de divida),2026-11-12
+financiamento.F4.spread,0.04,a.a. sobre o CDI,"PREMISSA do grupo (sem simulacao bancaria): CDI + 4 p.p.; referencia superior: capital de giro PJ ~ Selic + 10,5 p.p. (ANEFAC, dez/2025)",2026-12-01
+arranjos.T1.dc_ac,1.25,-,Enunciado,2026-11-12
+arranjos.T1.pac_kw,1000.0,kWac,Enunciado (1 MWac),2026-11-12
+arranjos.T1.capex.modulos,0.95,BRL/Wp,"Enunciado, Questao 2: 0,114 USD/W (InfoLink nov/2026) x PTAX 5,5146 + nacionalizacao 44% sobre CIF = ~0,95 BRL/Wp",2026-12-01
+arranjos.T1.capex.inversores,0.25,BRL/Wp,"PREMISSA do grupo: rateio (sem cotacao EPC discriminada); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.estruturas,0.54,BRL/Wp,"Canal Solar (jul/2026): estruturas ~18% do CAPEX de usina de solo -> 0,18 x 3,00; total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.bos_cc,0.13,BRL/Wp,"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.bos_ca,0.1,BRL/Wp,"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.cabine_mt_trafo,0.28,BRL/Wp,"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.obra_civil,0.21,BRL/Wp,"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.engenharia_art,0.1,BRL/Wp,"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.conexao,0.28,BRL/Wp,"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T1.capex.desenvolvimento,0.16,BRL/Wp,"PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC); total 3,00 BRL/Wp (enunciado)",2026-12-01
+arranjos.T2.dc_ac,1.3,-,Enunciado,2026-11-12
+arranjos.T2.pac_kw,1000.0,kWac,Enunciado (1 MWac),2026-11-12
+arranjos.T2.angulo_max,60.0,graus,"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Phi min/max +/-60 graus",2026-10-01
+arranjos.T2.gcr,0.503,-,"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - GCR backtracking 50,3% (pitch 6,00 m)",2026-10-01
+arranjos.T2.altura,1.0,m,"Relatorio PVsyst do grupo (var. VC8 bifacial) - altura 1,00 m; PREMISSA: mesma altura para o seguidor",2026-10-01
+arranjos.T2.largura_coletor,3.02,m,"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - sensitive width 3,02 m",2026-10-01
+arranjos.T2.bifacialidade,0.8,-,"JinkoSolar, Tiger Neo TOPCon whitepaper: bifacialidade 80 +/- 5%",2026-12-01
+arranjos.T2.sombra_traseira,0.05,-,"Relatorio PVsyst do grupo (var. VC8) - rear shading 5,0%",2026-10-01
+arranjos.T2.descasamento_traseiro,0.1,-,"Relatorio PVsyst do grupo (var. VC8) - rear mismatch 10,0%",2026-10-01
+arranjos.T2.capex.modulos,0.98,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.inversores,0.24,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.estruturas,0.55,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.bos_cc,0.15,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.bos_ca,0.12,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.cabine_mt_trafo,0.32,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.obra_civil,0.26,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.engenharia_art,0.12,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.conexao,0.32,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+arranjos.T2.capex.desenvolvimento,0.2,BRL/Wp,PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao EPC),2026-12-01
+energia.albedo,0.2,-,"Relatorio PVsyst do grupo (V8.1.6, 01/10/2026): albedo 0,20",2026-10-01
+energia.gamma_pdc,-0.0029,1/grauC,"JinkoSolar, Tiger Neo TOPCon whitepaper: coef. de temperatura de Pmax -0,29%/C",2026-12-01
+energia.eficiencia_modulo,0.225,-,"JinkoSolar, Tiger Neo TOPCon whitepaper: eficiencia 22% a 23,23% (valor intermediario)",2026-12-01
+energia.u_c,29.0,W/m2K,"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Uc 29,0",2026-10-01
+energia.u_v,0.0,W/m2K/(m/s),"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Uv 0,0",2026-10-01
+energia.pr_referencia,0.81,-,"Relatorio PVsyst do grupo (VC2, 01/10/2026): PR 81,19% - so para a conferencia E = P x HSP x 365 x PR",2026-10-01
+energia.eta_inversor,0.984,-,"Huawei SUN2000-100KTL-M2 datasheet: eficiencia europeia 98,4% @ 400 V",2026-12-01
+energia.perdas.sujidade,0.03,-,"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Soiling 3,0%",2026-10-01
+energia.perdas.lid,0.01,-,"JinkoSolar, Tiger Neo: degradacao do 1o ano <= 1%",2026-12-01
+energia.perdas.qualidade_modulo,-0.004,- (negativo = ganho),"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Module quality -0,40%",2026-10-01
+energia.perdas.descasamento,0.0215,-,"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - mismatch 2,00% modulos + 0,15% strings",2026-10-01
+energia.perdas.ohmica_cc_stc,0.0066,"- (em STC, escala com a potencia)","Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - DC wiring 0,66% at STC",2026-10-01
+energia.perdas.ohmica_ca,0.0003,-,"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - AC wiring 0,00% + MV line 0,03% at STC",2026-10-01
+energia.perdas.transformador,0.009,-,"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - perda anual do trafo MT 0,88-0,92% (ferro 0,09% + cobre 1,15% at STC)",2026-10-01
+energia.perdas.indisponibilidade,0.0,-,"Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - sem perda por indisponibilidade",2026-10-01

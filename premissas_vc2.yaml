@@ -1,0 +1,528 @@
+# Premissas para VALIDAR o app contra o PVsyst com o equipamento disponivel na versao do PVsyst do grupo
+# (modulo CS6U-320P poli, inversor central Ingecon 880 kWac, inclinacao 20 graus). Nao usar na matriz de 44 casos.
+# ECO = variante VC2 original (com horizonte/sombra); L1 e L2 = copias da VC2 sem horizonte e sem sombra.
+macro:
+  selic:
+    valor: 0.1375
+    unidade: a.a.
+    fonte: 'Banco Central, comunicado da 282a reuniao do Copom (04/11/2026): Selic
+      mantida em 13,75% a.a.'
+    data: '2026-12-01'
+  ipca:
+    valor: 0.05
+    unidade: a.a.
+    fonte: 'Boletim Focus de 16/11/2026: mediana do IPCA 2027 = 5,00% (usada como
+      inflacao de longo prazo)'
+    data: '2026-12-01'
+  tlp_real:
+    valor: 0.0821
+    unidade: a.a.
+    fonte: BNDES, parcela fixa real da TLP de ago/2026 = 8,21% (noticiado em 06/08/2026);
+      ultimo valor localizado
+    data: '2026-12-01'
+  ptax:
+    valor: 5.5146
+    unidade: BRL/USD
+    fonte: Banco Central, PTAX de 09/11/2026 (valor do enunciado)
+    data: '2026-12-01'
+  ke_premio:
+    valor: 0.03
+    unidade: p.p. sobre a Selic
+    fonte: Enunciado, premissa didatica K_e = Selic + 3 p.p.
+    data: '2026-11-12'
+  cdi_menos_selic:
+    valor: -0.001
+    unidade: p.p.
+    fonte: 'BCB/SGS: CDI em 13,65% a.a. com Selic meta 13,75% (nov/2026)'
+    data: '2026-12-01'
+economia:
+  vida_util:
+    valor: 25
+    unidade: anos
+    fonte: 'Premissa do grupo: ponto medio da faixa de 20 a 30 anos do enunciado (Secao
+      2.4)'
+    data: '2026-12-01'
+  degradacao:
+    valor: 0.004
+    unidade: 1/ano
+    fonte: 'JinkoSolar, Tiger Neo N-type TOPCon whitepaper: degradacao linear 0,4%/ano'
+    data: '2026-12-01'
+  valor_residual:
+    valor: 0.0
+    unidade: BRL
+    fonte: Enunciado (valor residual zero)
+    data: '2026-11-12'
+  om:
+    valor: 60.0
+    unidade: BRL/kWac/ano
+    fonte: EPE/MME, Caderno de Parametros de Custos PDE 2035 (valor citado no enunciado);
+      base kWac adotada
+    data: '2026-12-01'
+  encargos:
+    valor: 135.0
+    unidade: BRL/kWac/ano
+    fonte: 'EPE/MME, Caderno de Parametros de Custos PDE 2035: faixa 130-140 (enunciado);
+      ponto medio; base kWac adotada'
+    data: '2026-12-01'
+  seguro:
+    valor: 0.01
+    unidade: fracao do CAPEX/ano
+    fonte: 'HDI Seguros via InfoMoney e Canal Solar (jul/2026): seguro de equipamentos
+      FV ~1% do investimento ao ano'
+    data: '2026-12-01'
+  arrendamento:
+    valor: 4000.0
+    unidade: BRL/ano
+    fonte: 'Agrolink: arrendamento para usina solar ~R$ 2 mil/ha/ano; x 2 ha (area
+      de modulos do PVsyst do grupo / GCR 0,5 + 30% de folga) - PREMISSA de area'
+    data: '2026-12-01'
+  ano_reposicao_inversor:
+    valor: 13
+    unidade: ano
+    fonte: Enunciado (12o ao 15o ano)
+    data: '2026-11-12'
+  fator_custo_reposicao:
+    valor: 1.0
+    unidade: x custo inicial do inversor
+    fonte: 'PREMISSA conservadora do grupo: reposicao ao mesmo custo real (sem queda
+      de preco)'
+    data: '2026-12-01'
+financiamento:
+  F1:
+    nome: Capital proprio integral
+    dv:
+      valor: 0.0
+      unidade: '-'
+      fonte: Enunciado
+      data: '2026-11-12'
+  F2:
+    nome: BNDES Finame Energia Renovavel
+    indexador: TLP
+    dv:
+      valor: 0.55
+      unidade: '-'
+      fonte: 'PREMISSA do grupo: Finame financia ate 90% do bem (enunciado); bens
+        = 55% do CAPEX no rateio adotado'
+      data: '2026-12-01'
+    spread:
+      valor: 0.0345
+      unidade: a.a.
+      fonte: 'Canal Solar, ''Finame: o que e e como financiar equipamentos fotovoltaicos''
+        (Taxa BNDES 0,95% + agente ate 3,5%); agente 2,5% = PREMISSA dentro da faixa
+        publicada'
+      data: '2026-12-01'
+  F3:
+    nome: Fundo constitucional (FNE, FCO ou FNO)
+    dv:
+      valor: 0.8
+      unidade: '-'
+      fonte: 'PREMISSA do grupo: participacao de 80% (limite exato da linha nao localizado)'
+      data: '2026-12-01'
+    taxa_fundo:
+      FNE:
+        valor: 0.1276
+        unidade: a.a. nominal
+        fonte: 'PREMISSA (proxy): mesma TFC do FNO infra (7,39% + IPCA, Basa fev/2026);
+          taxa FNE empresarial nao localizada'
+        data: '2026-12-01'
+      FCO:
+        valor: 0.1276
+        unidade: a.a. nominal
+        fonte: 'PREMISSA (proxy): mesma TFC do FNO infra (7,39% + IPCA, Basa fev/2026);
+          taxa FCO empresarial nao localizada'
+        data: '2026-12-01'
+      FNO:
+        valor: 0.1276
+        unidade: a.a. nominal
+        fonte: 'Basa, apresentacao no workshop Energias da Amazonia (MME, fev/2026):
+          TFC FNO infra maxima 7,39% + IPCA; nominal = 1,0739 x 1,050 - 1'
+        data: '2026-12-01'
+  F4:
+    nome: Credito bancario comercial
+    dv:
+      valor: 0.7
+      unidade: '-'
+      fonte: Enunciado (70% de divida)
+      data: '2026-11-12'
+    spread:
+      valor: 0.04
+      unidade: a.a. sobre o CDI
+      fonte: 'PREMISSA do grupo (sem simulacao bancaria): CDI + 4 p.p.; referencia
+        superior: capital de giro PJ ~ Selic + 10,5 p.p. (ANEFAC, dez/2025)'
+      data: '2026-12-01'
+localidades:
+  ECO:
+    nome: Ecoporanga (ES)
+    regiao: Sudeste
+    fundo: null
+    lat: -18.371
+    lon: -40.8296
+    alt: 224
+  L1:
+    nome: Serra (ES)
+    regiao: Sudeste
+    fundo: null
+    lat: -20.128
+    lon: -40.307
+    alt: 30
+  L2:
+    nome: Bom Jesus da Lapa (BA)
+    regiao: Nordeste
+    fundo: FNE
+    lat: -13.255
+    lon: -43.418
+    alt: 436
+localidades_fonte:
+  fonte: IBGE/Google Maps, coordenadas aproximadas das sedes municipais
+  data: '2026-12-01'
+arranjos:
+  T1:
+    nome: Fixo, TOPCon monofacial, inversores string
+    dc_ac:
+      valor: 1.1784
+      unidade: '-'
+      fonte: 'Relatorio PVsyst do grupo, variante VC2 (Ecoporanga, 01/10/2026): 1037
+        kWp / 880 kWac'
+      data: '2026-10-01'
+    pac_kw:
+      valor: 880.0
+      unidade: kWac
+      fonte: 'Relatorio PVsyst do grupo, variante VC2 (Ecoporanga, 01/10/2026): 1
+        inversor Ingecon Sun 880 kWac'
+      data: '2026-10-01'
+    montagem: fixo
+    inclinacao: 20.0
+    azimute: 0
+    bifacial: false
+    capex:
+      modulos:
+        valor: 0.95
+        importado: 1.0
+        unidade: BRL/Wp
+        fonte: 'Enunciado, Questao 2: 0,114 USD/W (InfoLink nov/2026) x PTAX 5,5146
+          + nacionalizacao 44% sobre CIF = ~0,95 BRL/Wp'
+        data: '2026-12-01'
+      inversores:
+        valor: 0.25
+        importado: 1.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: rateio (sem cotacao EPC discriminada); total 3,00
+          BRL/Wp (enunciado)'
+        data: '2026-12-01'
+      estruturas:
+        valor: 0.54
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'Canal Solar (jul/2026): estruturas ~18% do CAPEX de usina de solo
+          -> 0,18 x 3,00; total 3,00 BRL/Wp (enunciado)'
+        data: '2026-12-01'
+      bos_cc:
+        valor: 0.13
+        importado: 0.3
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC);
+          total 3,00 BRL/Wp (enunciado)'
+        data: '2026-12-01'
+      bos_ca:
+        valor: 0.1
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC);
+          total 3,00 BRL/Wp (enunciado)'
+        data: '2026-12-01'
+      cabine_mt_trafo:
+        valor: 0.28
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC);
+          total 3,00 BRL/Wp (enunciado)'
+        data: '2026-12-01'
+      obra_civil:
+        valor: 0.21
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC);
+          total 3,00 BRL/Wp (enunciado)'
+        data: '2026-12-01'
+      engenharia_art:
+        valor: 0.1
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC);
+          total 3,00 BRL/Wp (enunciado)'
+        data: '2026-12-01'
+      conexao:
+        valor: 0.28
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC);
+          total 3,00 BRL/Wp (enunciado)'
+        data: '2026-12-01'
+      desenvolvimento:
+        valor: 0.16
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: rateio do restante proporcional (sem cotacao EPC);
+          total 3,00 BRL/Wp (enunciado)'
+        data: '2026-12-01'
+  T2:
+    nome: Seguidor 1 eixo, TOPCon bifacial, backtracking
+    dc_ac:
+      valor: 1.3
+      unidade: '-'
+      fonte: Enunciado
+      data: '2026-11-12'
+    pac_kw:
+      valor: 1000.0
+      unidade: kWac
+      fonte: Enunciado (1 MWac)
+      data: '2026-11-12'
+    montagem: seguidor
+    eixo_azimute: 0
+    angulo_max:
+      valor: 60.0
+      unidade: graus
+      fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Phi min/max
+        +/-60 graus
+      data: '2026-10-01'
+    gcr:
+      valor: 0.503
+      unidade: '-'
+      fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - GCR backtracking
+        50,3% (pitch 6,00 m)
+      data: '2026-10-01'
+    altura:
+      valor: 1.0
+      unidade: m
+      fonte: 'Relatorio PVsyst do grupo (var. VC8 bifacial) - altura 1,00 m; PREMISSA:
+        mesma altura para o seguidor'
+      data: '2026-10-01'
+    largura_coletor:
+      valor: 3.02
+      unidade: m
+      fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - sensitive
+        width 3,02 m
+      data: '2026-10-01'
+    bifacial: true
+    bifacialidade:
+      valor: 0.8
+      unidade: '-'
+      fonte: 'JinkoSolar, Tiger Neo TOPCon whitepaper: bifacialidade 80 +/- 5%'
+      data: '2026-12-01'
+    sombra_traseira:
+      valor: 0.05
+      unidade: '-'
+      fonte: Relatorio PVsyst do grupo (var. VC8) - rear shading 5,0%
+      data: '2026-10-01'
+    descasamento_traseiro:
+      valor: 0.1
+      unidade: '-'
+      fonte: Relatorio PVsyst do grupo (var. VC8) - rear mismatch 10,0%
+      data: '2026-10-01'
+    capex:
+      modulos:
+        valor: 0.98
+        importado: 1.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+      inversores:
+        valor: 0.24
+        importado: 1.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+      estruturas:
+        valor: 0.55
+        importado: 0.5
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+      bos_cc:
+        valor: 0.15
+        importado: 0.3
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+      bos_ca:
+        valor: 0.12
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+      cabine_mt_trafo:
+        valor: 0.32
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+      obra_civil:
+        valor: 0.26
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+      engenharia_art:
+        valor: 0.12
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+      conexao:
+        valor: 0.32
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+      desenvolvimento:
+        valor: 0.2
+        importado: 0.0
+        unidade: BRL/Wp
+        fonte: 'PREMISSA do grupo: T1 + acrescimo do seguidor e do bifacial (sem cotacao
+          EPC)'
+        data: '2026-12-01'
+energia:
+  fonte_clima: pvgis
+  albedo:
+    valor: 0.2
+    unidade: '-'
+    fonte: 'Relatorio PVsyst do grupo (V8.1.6, 01/10/2026): albedo 0,20'
+    data: '2026-10-01'
+  gamma_pdc:
+    valor: -0.0041
+    unidade: 1/grauC
+    fonte: 'Canadian Solar CS6U-P (MaxPower) datasheet: coef. de Pmax -0,41%/C - conferir
+      no .PAN'
+    data: '2026-12-01'
+  eficiencia_modulo:
+    valor: 0.1645
+    unidade: '-'
+    fonte: 'Relatorio PVsyst do grupo, variante VC2 (Ecoporanga, 01/10/2026): efficiency
+      at STC 16,45%'
+    data: '2026-10-01'
+  u_c:
+    valor: 29.0
+    unidade: W/m2K
+    fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Uc 29,0
+    data: '2026-10-01'
+  u_v:
+    valor: 0.0
+    unidade: W/m2K/(m/s)
+    fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Uv 0,0
+    data: '2026-10-01'
+  iam_perfil:
+    angulos:
+    - 0
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    fatores:
+    - 1.0
+    - 0.998
+    - 0.998
+    - 0.995
+    - 0.992
+    - 0.986
+    - 0.97
+    - 0.917
+    - 0.763
+    - 0.0
+    fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - IAM user
+      defined profile
+    data: '2026-10-01'
+  pr_referencia:
+    valor: 0.81
+    unidade: '-'
+    fonte: 'Relatorio PVsyst do grupo (VC2, 01/10/2026): PR 81,19% - so para a conferencia
+      E = P x HSP x 365 x PR'
+    data: '2026-10-01'
+  eta_inversor:
+    valor: 0.982
+    unidade: '-'
+    fonte: 'Relatorio PVsyst do grupo, variante VC2 (Ecoporanga, 01/10/2026): perda
+      do inversor em operacao 1,78%'
+    data: '2026-10-01'
+  perdas:
+    sujidade:
+      valor: 0.03
+      unidade: '-'
+      fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Soiling
+        3,0%
+      data: '2026-10-01'
+    lid:
+      valor: 0.0
+      unidade: '-'
+      fonte: 'Relatorio PVsyst do grupo, variante VC2 (Ecoporanga, 01/10/2026): sem
+        perda LID no diagrama'
+      data: '2026-10-01'
+    qualidade_modulo:
+      valor: -0.004
+      unidade: '- (negativo = ganho)'
+      fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - Module
+        quality -0,40%
+      data: '2026-10-01'
+    descasamento:
+      valor: 0.0215
+      unidade: '-'
+      fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - mismatch
+        2,00% modulos + 0,15% strings
+      data: '2026-10-01'
+    ohmica_cc_stc:
+      valor: 0.0066
+      unidade: '- (em STC, escala com a potencia)'
+      fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - DC wiring
+        0,66% at STC
+      data: '2026-10-01'
+    ohmica_ca:
+      valor: 0.0003
+      unidade: '-'
+      fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - AC wiring
+        0,00% + MV line 0,03% at STC
+      data: '2026-10-01'
+    transformador:
+      valor: 0.009
+      unidade: '-'
+      fonte: Relatorio PVsyst do grupo (V8.1.6, var. VC2/VC9, 01/10/2026) - perda
+        anual do trafo MT 0,88-0,92% (ferro 0,09% + cobre 1,15% at STC)
+      data: '2026-10-01'
+    indisponibilidade:
+      valor: 0.023
+      unidade: '-'
+      fonte: 'Relatorio PVsyst do grupo, variante VC2 (Ecoporanga, 01/10/2026): horizonte
+        1,58% + sombreamento proximo 0,73% (o app nao modela; aplicado como perda
+        fixa)'
+      data: '2026-10-01'
+sensibilidade:
+  caso_base:
+    localidade: L1
+    financiamento: F2
+    arranjo: T1
+  capex_min: 2.7
+  capex_max: 3.7
+  cambio_var: 0.15
+  taxa_var_pp: 0.03
+  yf_var: 0.1
+  degradacao_min: 0.003
+  degradacao_max: 0.007
+  vida_min: 20
+  vida_max: 30
+  selic_delta: -0.02
+  decomposicao:
+    local_a: L2
+    local_b: L5
+    arranjo: T1

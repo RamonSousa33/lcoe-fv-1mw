@@ -1,0 +1,10 @@
+pvlib==0.16.1
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+requests==2.34.2
+matplotlib==3.11.2
+PyYAML==6.0.3
+openpyxl==3.1.5
+streamlit==1.67.0
+pytest==9.1.1
