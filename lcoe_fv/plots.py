@@ -139,21 +139,40 @@ def cascata_decomposicao(df: pd.DataFrame):
 
 
 def energia_mensal(series: dict[str, pd.Series], titulo: str, unidade: str = "MWh"):
-    """Barras mensais lado a lado (ex.: app x PVsyst, ou T1 x T2)."""
+    """Energia mensal. Ate 2 series (app x PVsyst, T1 x T2): barras lado a lado.
+    Mais series (ex.: as 6 localidades): linhas com marcadores, legenda fora da area do grafico,
+    ordenada pela energia anual (de cima para baixo) e com o total anual de cada serie."""
     meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
-    fig, ax = plt.subplots(figsize=(6.4, 3.0))
-    n = len(series)
-    largura = 0.8 / n
     x = np.arange(12)
-    for i, (nome, s) in enumerate(series.items()):
-        ax.bar(x - 0.4 + largura * (i + 0.5), s.reindex(range(1, 13)).to_numpy(), largura,
-               color=SERIES[i], label=nome, **_BARRA)
+    dados = {nome: s.reindex(range(1, 13)).to_numpy(dtype=float) for nome, s in series.items()}
+    n = len(dados)
+    if n <= 2:
+        fig, ax = plt.subplots(figsize=(6.4, 3.0))
+        largura = 0.8 / n
+        for i, (nome, v) in enumerate(dados.items()):
+            ax.bar(x - 0.4 + largura * (i + 0.5), v, largura, color=SERIES[i], label=nome, **_BARRA)
+        ax.grid(axis="x", visible=False)
+        if n > 1:
+            ax.legend(fontsize=7.5, ncol=n, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+            ax.set_title(titulo, pad=22)
+        else:
+            ax.set_title(titulo)
+    else:
+        fig, ax = plt.subplots(figsize=(7.0, 3.2))
+        cores = {nome: SERIES[i % len(SERIES)] for i, nome in enumerate(dados)}  # cor fixa por entidade
+        ordem = sorted(dados, key=lambda k: -np.nansum(dados[k]))
+        for nome in ordem:
+            v = dados[nome]
+            total = np.nansum(v)
+            rotulo = f"{nome} ({total / 1000:.2f} GWh)".replace(".", ",") if unidade == "MWh" else nome
+            ax.plot(x, v, color=cores[nome], linewidth=2, marker="o", markersize=4.5,
+                    markeredgecolor="white", markeredgewidth=1, label=rotulo)
+        ax.legend(fontsize=7.5, loc="center left", bbox_to_anchor=(1.01, 0.5),
+                  title="Energia anual", title_fontsize=7.5, alignment="left", handlelength=1.6)
+        ax.set_xlim(-0.4, 11.4)
+        ax.set_title(titulo)
     ax.set_xticks(x)
     ax.set_xticklabels(meses)
-    ax.set_ylabel(unidade)
-    ax.set_title(titulo)
-    ax.grid(axis="x", visible=False)
-    if n > 1:
-        ax.legend(fontsize=7)
+    ax.set_ylabel(f"Energia injetada ({unidade})")
     fig.tight_layout()
     return fig
