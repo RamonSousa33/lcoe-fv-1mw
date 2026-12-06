@@ -162,3 +162,9 @@ sensibilidade:
   vida_max: 30
   selic_delta: -0.02
   decomposicao: {local_a: L2, local_b: L5, arranjo: T1}
+
+# Referencias de mercado, usadas so no resumo de viabilidade do app (nao entram no LCOE).
+mercado:
+  preco_longo_prazo:  {valor: 233.0, unidade: "BRL/MWh", fonte: "Abraceel: contratos de energia convencional de longo prazo (4 anos seguintes) em mar/2026, noticiado pelo Canal Solar e pela eixos", data: "2026-12-06"}
+  premio_incentivada: {valor: 30.0,  unidade: "BRL/MWh", fonte: "BBCE: spread da energia incentivada sobre a convencional, noticiado pelo Canal Solar (jul/2026)", data: "2026-12-06"}
+  margem_limite:      {valor: 0.05,  unidade: "fracao", fonte: "PREMISSA do grupo: LCOE ate 5% acima ou abaixo do preco de referencia e classificado como 'no limite'", data: "2026-12-06"}

@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from lcoe_fv import energy, plots, premissas, scenarios, validation, weather
+from lcoe_fv import energy, plots, premissas, scenarios, validation, weather, resumo
 
 RAIZ = Path(__file__).resolve().parent
 st.set_page_config(page_title="LCOE FV 1 MWac", layout="wide")
@@ -63,6 +63,8 @@ fonte_clima = st.sidebar.selectbox("Fonte do recurso solar", ["pvgis", "nasa_pow
 ano_nasa = st.sidebar.number_input("Ano NASA POWER", 2001, 2025, 2023)
 deslocamento = st.sidebar.number_input("Deslocamento da posicao solar (min)", -60.0, 60.0, 30.0, 5.0,
                                        help="30 = meio do intervalo horario. Conferir contra o PVsyst.")
+with st.sidebar.expander("Legenda: L, F, T e termos"):
+    st.markdown(resumo.legenda_md(p))
 aud = premissas.auditar(p)
 if len(aud):
     st.sidebar.warning(f"{len(aud)} premissas sem fonte confirmada. Veja a aba Premissas.")
@@ -119,9 +121,22 @@ with aba_novo:
         p2["localidades"] = {"NOVO": {"nome": nome, "regiao": "-", "fundo": None if fundo == "nenhuma" else fundo,
                                       "lat": lat, "lon": lon, "alt": alt}}
         energias = scenarios.simular_energias(p2, obter_clima=lambda c, l: clima, deslocamento_min=deslocamento)
-        st.dataframe(scenarios.tabela_energia(p2, energias).round(3), hide_index=True, width="stretch")
         casos = scenarios.matriz(p2, energias)
         casos.insert(0, "caso", casos["financiamento"] + "-" + casos["arranjo"])
+        if "mercado" in p:
+            r = resumo.resumo_viabilidade(casos, p, nome)
+            with st.container(border=True):
+                st.markdown(f"### Resumo de viabilidade: {nome}")
+                getattr(st, r["cor"])(f"**{r['veredito']}**")
+                st.caption("F1 capital próprio · F2 BNDES Finame · F3 fundo regional · F4 banco comercial · "
+                           "T1 estrutura fixa · T2 seguidor bifacial. Legenda completa na barra lateral.")
+                st.markdown(r["texto"])
+                st.dataframe(r["tabela"].assign(diferenca_para_preco=lambda d: (d["diferenca_para_preco"] * 100).round(1))
+                             .round(1).rename(columns={"LCOE_BRL_MWh": "LCOE (BRL/MWh)", "situacao": "situação",
+                                                       "diferenca_para_preco": "diferença para o preço (%)"}),
+                             hide_index=True, width="stretch")
+        st.markdown("### Detalhes")
+        st.dataframe(scenarios.tabela_energia(p2, energias).round(3), hide_index=True, width="stretch")
         cols = ["caso", "elegivel", "Ke", "Kd", "D/V", "r_real", "CAPEX_BRL_Wp", "E1_MWh", "LCOE_BRL_MWh"]
         st.dataframe(casos[cols].round(4), hide_index=True, width="stretch")
         c1, c2 = st.columns(2)
